@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "productName": "Type Theatre",
+  "themes": [
+    {
+      "id": "mech",
+      "name": "Mech Arena",
+      "status": "playable",
+      "tagline": "Power up a training mech with careful home-row typing."
+    },
+    {
+      "id": "ballet",
+      "name": "Ballet Theater",
+      "status": "planned",
+      "tagline": "Practice routines and performances with the same typing engine."
+    }
+  ],
+  "encounters": [
+    {
+      "id": "mech-garage-wake-up",
+      "themeId": "mech",
+      "chapter": "Act I",
+      "title": "Garage Wake-Up",
+      "lesson": "Home row keys and combinations",
+      "briefing": "A practice drone is rattling around the garage. Wake up the training mech with calm home-row bursts.",
+      "enemy": {
+        "name": "Rusty Rover Unit",
+        "hp": 72,
+        "intent": "Testing your home-row stance"
+      },
+      "mistakePenalty": 2,
+      "actions": [
+        {
+          "id": "machine-gun",
+          "name": "Machine Gun",
+          "verb": "fires",
+          "difficulty": "home-row bursts",
+          "power": 9,
+          "prompts": ["asdf", "jkl;", "fjfj", "dkdk", "slsl", "a;f;"]
+        },
+        {
+          "id": "shield-bash",
+          "name": "Shield Bash",
+          "verb": "bumps",
+          "difficulty": "short home-row patterns",
+          "power": 13,
+          "prompts": ["dad", "sad", "fall", "lad", "asks", "jazz"]
+        },
+        {
+          "id": "missile-launcher",
+          "name": "Missile Launcher",
+          "verb": "launches",
+          "difficulty": "careful learned words",
+          "power": 18,
+          "prompts": ["dad", "lad", "fall", "ask", "sad", "all"]
+        }
+      ]
+    },
+    {
+      "id": "mech-split-hand-drill",
+      "themeId": "mech",
+      "chapter": "Act I",
+      "title": "Split-Hand Drill",
+      "lesson": "Left and right hand separation",
+      "briefing": "Two training gates are blinking out of sync. Keep each hand steady and cross the drill lane.",
+      "enemy": {
+        "name": "Twin Gate Sentries",
+        "hp": 86,
+        "intent": "Watching left-hand and right-hand control"
+      },
+      "mistakePenalty": 2,
+      "actions": [
+        {
+          "id": "machine-gun",
+          "name": "Machine Gun",
+          "verb": "fires",
+          "difficulty": "alternating keys",
+          "power": 10,
+          "prompts": ["asdf jkl;", "ff jj", "ss ll", "aa ;;", "fd jk", "ds kl"]
+        },
+        {
+          "id": "shield-bash",
+          "name": "Shield Bash",
+          "verb": "bumps",
+          "difficulty": "two-hand patterns",
+          "power": 14,
+          "prompts": ["fad", "lass", "fall", "jask", "dads", "asks"]
+        },
+        {
+          "id": "missile-launcher",
+          "name": "Missile Launcher",
+          "verb": "launches",
+          "difficulty": "short learned words",
+          "power": 20,
+          "prompts": ["sad lad", "dad asks", "fall all", "lass falls", "ask dad", "all safe"]
+        }
+      ]
+    },
+    {
+      "id": "mech-first-field-test",
+      "themeId": "mech",
+      "chapter": "Act I",
+      "title": "First Field Test",
+      "lesson": "Short phonetic and sight words",
+      "briefing": "The practice yard opens. This is still untimed, but the mech responds best to accurate short words.",
+      "enemy": {
+        "name": "Practice Yard Titan",
+        "hp": 104,
+        "intent": "Checking calm word typing"
+      },
+      "mistakePenalty": 3,
+      "actions": [
+        {
+          "id": "machine-gun",
+          "name": "Machine Gun",
+          "verb": "fires",
+          "difficulty": "letter clusters",
+          "power": 10,
+          "prompts": ["as la", "fa ja", "da ka", "sa la", "al sk", "fl jk"]
+        },
+        {
+          "id": "shield-bash",
+          "name": "Shield Bash",
+          "verb": "bumps",
+          "difficulty": "friendly words",
+          "power": 16,
+          "prompts": ["dad", "sad", "fall", "ask", "all", "safe"]
+        },
+        {
+          "id": "missile-launcher",
+          "name": "Missile Launcher",
+          "verb": "launches",
+          "difficulty": "short phrases",
+          "power": 23,
+          "prompts": ["dad is safe", "ask dad", "all fall", "sad lad", "a safe fall", "dad asks"]
+        }
+      ]
+    }
+  ]
+}
