@@ -6,13 +6,25 @@
       "id": "mech",
       "name": "Mech Arena",
       "status": "playable",
-      "tagline": "Power up a training mech with careful home-row typing."
+      "tagline": "Power up a training mech with careful home-row typing.",
+      "playerName": "TT-01",
+      "playerImageUrl": "/art/stickers/tt-01.png",
+      "routeTitle": "Training Route",
+      "completionTitle": "Mech Curriculum Complete!",
+      "scoreLabel": "power",
+      "focusLabel": "Focus"
     },
     {
       "id": "ballet",
       "name": "Ballet Theater",
-      "status": "planned",
-      "tagline": "Practice routines and performances with the same typing engine."
+      "status": "playable",
+      "tagline": "Help Lila shine in a friendly ballet audition with accurate typing.",
+      "playerName": "Lila",
+      "playerImageUrl": "/art/stickers/ballet/ballerina-lila.png",
+      "routeTitle": "Audition Route",
+      "completionTitle": "Audition Complete!",
+      "scoreLabel": "sparkle points",
+      "focusLabel": "Poise"
     }
   ],
   "encounters": [
@@ -26,8 +38,12 @@
       "enemy": {
         "name": "Rusty Rover Unit",
         "hp": 72,
-        "intent": "Testing your home-row stance"
+        "intent": "Testing your home-row stance",
+        "imageUrl": "/art/stickers/rusty-rover.png",
+        "meterLabel": "Rusty Rover Unit",
+        "meterDirection": "deplete"
       },
+      "allowedCharacters": "asdfjkl ",
       "mistakePenalty": 2,
       "actions": [
         {
@@ -36,7 +52,7 @@
           "verb": "fires",
           "difficulty": "home-row bursts",
           "power": 9,
-          "prompts": ["asdf", "jkl;", "fjfj", "dkdk", "slsl", "a;f;"]
+          "prompts": ["asdf", "jklj", "fjfj", "dkdk", "slsl", "ajfj", "asas", "sdsd", "fafa", "jaja", "klkl", "lals"]
         },
         {
           "id": "shield-bash",
@@ -44,15 +60,15 @@
           "verb": "bumps",
           "difficulty": "short home-row patterns",
           "power": 13,
-          "prompts": ["dad", "sad", "fall", "lad", "asks", "jazz"]
+          "prompts": ["dad", "sad", "fall", "lad", "asks", "lass", "all", "ask", "flask", "salad", "dads", "falls"]
         },
         {
           "id": "missile-launcher",
           "name": "Missile Launcher",
           "verb": "launches",
-          "difficulty": "careful learned words",
+          "difficulty": "short learned phrases",
           "power": 18,
-          "prompts": ["dad", "lad", "fall", "ask", "sad", "all"]
+          "prompts": ["dad asks", "sad lad", "all fall", "lass falls", "dad falls", "ask dad", "a salad", "dad adds", "lass asks", "all lads fall", "sad dad", "ask a lad"]
         }
       ]
     },
@@ -66,8 +82,12 @@
       "enemy": {
         "name": "Twin Gate Sentries",
         "hp": 86,
-        "intent": "Watching left-hand and right-hand control"
+        "intent": "Watching left-hand and right-hand control",
+        "imageUrl": "/art/stickers/twin-gate-sentries.png",
+        "meterLabel": "Twin Gate Sentries",
+        "meterDirection": "deplete"
       },
+      "allowedCharacters": "asdfjkl ",
       "mistakePenalty": 2,
       "actions": [
         {
@@ -76,7 +96,7 @@
           "verb": "fires",
           "difficulty": "alternating keys",
           "power": 10,
-          "prompts": ["asdf jkl;", "ff jj", "ss ll", "aa ;;", "fd jk", "ds kl"]
+          "prompts": ["asdf jklj", "ff jj", "ss ll", "aa jj", "fd jk", "ds kl", "as jl", "sd lk", "df kj", "fa lj", "aa ll", "ss kk"]
         },
         {
           "id": "shield-bash",
@@ -84,15 +104,15 @@
           "verb": "bumps",
           "difficulty": "two-hand patterns",
           "power": 14,
-          "prompts": ["fad", "lass", "fall", "jask", "dads", "asks"]
+          "prompts": ["fad", "lass", "fall", "flask", "dads", "asks", "salad", "falls", "adds", "lads", "all", "ask"]
         },
         {
           "id": "missile-launcher",
           "name": "Missile Launcher",
           "verb": "launches",
-          "difficulty": "short learned words",
+          "difficulty": "two-hand phrases",
           "power": 20,
-          "prompts": ["sad lad", "dad asks", "fall all", "lass falls", "ask dad", "all safe"]
+          "prompts": ["sad lad", "dad asks", "fall all", "lass falls", "ask dad", "dad falls", "all lads", "a sad dad", "ask a lass", "salad falls", "dad adds", "lads ask"]
         }
       ]
     },
@@ -106,8 +126,12 @@
       "enemy": {
         "name": "Practice Yard Titan",
         "hp": 104,
-        "intent": "Checking calm word typing"
+        "intent": "Checking calm word typing",
+        "imageUrl": "/art/stickers/practice-yard-titan.png",
+        "meterLabel": "Practice Yard Titan",
+        "meterDirection": "deplete"
       },
+      "allowedCharacters": "asdfjkl ",
       "mistakePenalty": 3,
       "actions": [
         {
@@ -116,7 +140,7 @@
           "verb": "fires",
           "difficulty": "letter clusters",
           "power": 10,
-          "prompts": ["as la", "fa ja", "da ka", "sa la", "al sk", "fl jk"]
+          "prompts": ["as la", "fa ja", "da ka", "sa la", "al sk", "fl jk", "ad jl", "sf ka", "df la", "aj sk", "fa kl", "as jk"]
         },
         {
           "id": "shield-bash",
@@ -124,7 +148,7 @@
           "verb": "bumps",
           "difficulty": "friendly words",
           "power": 16,
-          "prompts": ["dad", "sad", "fall", "ask", "all", "safe"]
+          "prompts": ["dad", "sad", "fall", "ask", "all", "lass", "flask", "salad", "adds", "falls", "dads", "lads"]
         },
         {
           "id": "missile-launcher",
@@ -132,7 +156,371 @@
           "verb": "launches",
           "difficulty": "short phrases",
           "power": 23,
-          "prompts": ["dad is safe", "ask dad", "all fall", "sad lad", "a safe fall", "dad asks"]
+          "prompts": ["dad asks", "ask dad", "all fall", "sad lad", "a sad fall", "dad falls", "all lads fall", "lass asks dad", "a flask falls", "sad dad asks", "dad adds salad", "ask a lass"]
+        }
+      ]
+    },
+    {
+      "id": "mech-full-keyboard-patrol",
+      "themeId": "mech",
+      "chapter": "Act II",
+      "title": "Full Keyboard Patrol",
+      "lesson": "Lowercase alphabet reach and elementary words",
+      "briefing": "The full control board is online. Reach beyond home row and build confidence with familiar words and phrases.",
+      "enemy": {
+        "name": "Rover Relay Mk II",
+        "hp": 112,
+        "intent": "Checking full-keyboard reach",
+        "imageUrl": "/art/stickers/rusty-rover.png",
+        "meterLabel": "Rover Relay Mk II",
+        "meterDirection": "deplete"
+      },
+      "allowedCharacters": "abcdefghijklmnopqrstuvwxyz ",
+      "mistakePenalty": 4,
+      "actions": [
+        {
+          "id": "machine-gun",
+          "name": "Machine Gun",
+          "verb": "fires",
+          "difficulty": "full-keyboard bursts",
+          "power": 11,
+          "prompts": ["qwer", "tyui", "opop", "zxcv", "bnmn", "quick", "brown", "reach", "type", "zoom", "quiet", "power"]
+        },
+        {
+          "id": "shield-bash",
+          "name": "Shield Bash",
+          "verb": "bumps",
+          "difficulty": "familiar lowercase words",
+          "power": 17,
+          "prompts": ["cat", "dog", "sun", "moon", "book", "tree", "fish", "bird", "jump", "play", "read", "home"]
+        },
+        {
+          "id": "missile-launcher",
+          "name": "Missile Launcher",
+          "verb": "launches",
+          "difficulty": "elementary phrases",
+          "power": 25,
+          "prompts": ["the cat runs", "we can play", "read the book", "jump up high", "the sun is warm", "a blue bird", "my red kite", "come home now", "the dog can run", "look at the moon", "fish swim fast", "the tree is tall"]
+        }
+      ]
+    },
+    {
+      "id": "mech-accuracy-checkpoint",
+      "themeId": "mech",
+      "chapter": "Act II",
+      "title": "Accuracy Checkpoint",
+      "lesson": "Confident words with an accuracy goal",
+      "briefing": "The checkpoint rewards careful full-keyboard typing. Keep accuracy high while the training clock runs.",
+      "enemy": {
+        "name": "Accuracy Array",
+        "hp": 124,
+        "intent": "Measuring calm and accurate typing",
+        "imageUrl": "/art/stickers/twin-gate-sentries.png",
+        "meterLabel": "Accuracy Array",
+        "meterDirection": "deplete"
+      },
+      "allowedCharacters": "abcdefghijklmnopqrstuvwxyz ",
+      "mistakePenalty": 5,
+      "timeLimitSeconds": 90,
+      "minimumAccuracy": 85,
+      "failureFocusThreshold": 25,
+      "actions": [
+        {
+          "id": "machine-gun",
+          "name": "Machine Gun",
+          "verb": "fires",
+          "difficulty": "accurate word bursts",
+          "power": 12,
+          "prompts": ["green", "yellow", "window", "garden", "pencil", "happy", "water", "friend", "little", "school", "family", "morning"]
+        },
+        {
+          "id": "shield-bash",
+          "name": "Shield Bash",
+          "verb": "bumps",
+          "difficulty": "careful short phrases",
+          "power": 18,
+          "prompts": ["green frog", "yellow sun", "open the window", "water the garden", "my blue pencil", "a happy friend", "walk to school", "little brown dog", "read with me", "play in the park", "good morning", "help my family"]
+        },
+        {
+          "id": "missile-launcher",
+          "name": "Missile Launcher",
+          "verb": "launches",
+          "difficulty": "accurate learned phrases",
+          "power": 27,
+          "prompts": ["the green frog jumps", "the yellow sun is warm", "please open the window", "we water the garden", "this is my blue pencil", "my friend is happy", "we walk to school", "the little dog can run", "please read with me", "we play in the park", "good morning to you", "i can help my family"]
+        }
+      ]
+    },
+    {
+      "id": "mech-speed-circuit",
+      "themeId": "mech",
+      "chapter": "Act II",
+      "title": "Speed Circuit",
+      "lesson": "Fluent lowercase typing under gentle time pressure",
+      "briefing": "The circuit is faster now. Type familiar vocabulary smoothly while protecting focus and accuracy.",
+      "enemy": {
+        "name": "Tempo Titan",
+        "hp": 140,
+        "intent": "Testing fluent word recall",
+        "imageUrl": "/art/stickers/practice-yard-titan.png",
+        "meterLabel": "Tempo Titan",
+        "meterDirection": "deplete"
+      },
+      "allowedCharacters": "abcdefghijklmnopqrstuvwxyz ",
+      "mistakePenalty": 8,
+      "timeLimitSeconds": 65,
+      "minimumAccuracy": 88,
+      "failureFocusThreshold": 40,
+      "actions": [
+        {
+          "id": "machine-gun",
+          "name": "Machine Gun",
+          "verb": "fires",
+          "difficulty": "quick vocabulary",
+          "power": 13,
+          "prompts": ["after", "again", "every", "first", "found", "going", "great", "know", "right", "think", "where", "would"]
+        },
+        {
+          "id": "shield-bash",
+          "name": "Shield Bash",
+          "verb": "bumps",
+          "difficulty": "fluent word groups",
+          "power": 20,
+          "prompts": ["after lunch", "try again", "every day", "first place", "we found it", "keep going", "a great job", "i know how", "turn right", "think it through", "where are we", "we would help"]
+        },
+        {
+          "id": "missile-launcher",
+          "name": "Missile Launcher",
+          "verb": "launches",
+          "difficulty": "timed lowercase sentences",
+          "power": 30,
+          "prompts": ["we can play after lunch", "take a breath and try again", "we read a book every day", "our team came in first place", "we found the missing red hat", "keep going and do your best", "you did a really great job", "i know how to help you", "turn right at the big tree", "stop and think it through", "where are we going today", "we would help our good friend"]
+        }
+      ]
+    },
+    {
+      "id": "mech-sentence-workshop",
+      "themeId": "mech",
+      "chapter": "Act III",
+      "title": "Sentence Workshop",
+      "lesson": "Sentence case and elementary punctuation",
+      "briefing": "Capital letters and punctuation bring each message to life. Hold Shift when needed and finish every sentence clearly.",
+      "enemy": {
+        "name": "Punctuation Probe",
+        "hp": 154,
+        "intent": "Checking sentence case and punctuation",
+        "imageUrl": "/art/stickers/rusty-rover.png",
+        "meterLabel": "Punctuation Probe",
+        "meterDirection": "deplete"
+      },
+      "allowedCharacters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ .,?!'",
+      "mistakePenalty": 9,
+      "timeLimitSeconds": 100,
+      "minimumAccuracy": 90,
+      "failureFocusThreshold": 45,
+      "actions": [
+        {
+          "id": "machine-gun",
+          "name": "Machine Gun",
+          "verb": "fires",
+          "difficulty": "short sentence case",
+          "power": 14,
+          "prompts": ["The cat runs.", "I can jump!", "Is it time?", "We read books.", "Please sit down.", "Sam's hat is red.", "Look at the moon.", "Can you help?", "My dog is fast.", "The sun is warm.", "We can play.", "Turn left, please."]
+        },
+        {
+          "id": "shield-bash",
+          "name": "Shield Bash",
+          "verb": "bumps",
+          "difficulty": "punctuated sentences",
+          "power": 22,
+          "prompts": ["The green frog can jump.", "Please close the blue door.", "Can we read this book?", "Yes, I can help you.", "My friend's bike is red.", "Look up at the bright moon!", "We play outside after lunch.", "Where did the little dog go?", "The warm sun feels good.", "Please bring your pencil.", "I like apples, pears, and grapes.", "That was a great game!"]
+        },
+        {
+          "id": "missile-launcher",
+          "name": "Missile Launcher",
+          "verb": "launches",
+          "difficulty": "complete elementary sentences",
+          "power": 33,
+          "prompts": ["The little brown dog runs home.", "Can you help me find my book?", "Please put the red cup on the table.", "We played a fun game after school.", "My friend said, please try again.", "The bright yellow sun is warm.", "Where should we plant the green tree?", "I can read this story by myself!", "The bird flew over the blue house.", "Please wash your hands before lunch.", "We saw a frog, a fish, and a bird.", "That was the best part of my day!"]
+        }
+      ]
+    },
+    {
+      "id": "mech-final-systems-check",
+      "themeId": "mech",
+      "chapter": "Act III",
+      "title": "Final Systems Check",
+      "lesson": "Complete sentences with numbers and symbols",
+      "briefing": "The final systems check mixes sentences, numbers, and useful symbols. Type with steady speed, strong accuracy, and full focus.",
+      "enemy": {
+        "name": "Final Systems Titan",
+        "hp": 172,
+        "intent": "Testing complete keyboard confidence",
+        "imageUrl": "/art/stickers/practice-yard-titan.png",
+        "meterLabel": "Final Systems Titan",
+        "meterDirection": "deplete"
+      },
+      "allowedCharacters": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789#@%+-=:,.?!'",
+      "mistakePenalty": 10,
+      "timeLimitSeconds": 120,
+      "minimumAccuracy": 92,
+      "failureFocusThreshold": 55,
+      "actions": [
+        {
+          "id": "machine-gun",
+          "name": "Machine Gun",
+          "verb": "fires",
+          "difficulty": "numbers and symbols",
+          "power": 15,
+          "prompts": ["I have 2 cats.", "Room #4 is open.", "We won 3 games!", "Add 1 + 2.", "I am #1!", "Meet me @ 3.", "My score is 90%.", "Use box #2.", "I read 5 books.", "The code is A-1.", "Pack 4 red bags.", "Go @ 2:30."]
+        },
+        {
+          "id": "shield-bash",
+          "name": "Shield Bash",
+          "verb": "bumps",
+          "difficulty": "symbol-rich sentences",
+          "power": 24,
+          "prompts": ["Please bring 2 pencils.", "Our team is #1 today!", "At 3:00, we can go.", "The score was 10-8.", "I got 100% today!", "Use page #5, please.", "Meet me @ the park.", "Add 4 + 5 = 9.", "Room B-2 is ready.", "We need 3 blue cups.", "Try plan #2 now.", "The bus comes @ 8."]
+        },
+        {
+          "id": "missile-launcher",
+          "name": "Missile Launcher",
+          "verb": "launches",
+          "difficulty": "final complete sentences",
+          "power": 36,
+          "prompts": ["At 3:00, the red bus will come.", "I read 5 books this week.", "Our team is #1 in the class!", "Please bring 2 pencils and 1 ruler.", "The score was 10-8 at the end.", "My quiz score was 100% today!", "Use room B-2 for art class.", "Add 4 + 5 = 9 on the page.", "Meet me @ the big tree at 3.", "Plan #2 will help us finish.", "We packed 3 bags for the trip.", "The code A-1 opens box #4."]
+        }
+      ]
+    },
+    {
+      "id": "ballet-barre-warm-up",
+      "themeId": "ballet",
+      "chapter": "Audition I",
+      "title": "Barre Warm-Up",
+      "lesson": "Calm home-row placement",
+      "briefing": "The audition begins with a gentle warm-up. Help Lila show Maestro Tempo that she can keep every movement calm and steady.",
+      "enemy": {
+        "name": "Maestro Tempo",
+        "hp": 72,
+        "intent": "Listening for a steady rhythm",
+        "imageUrl": "/art/stickers/ballet/maestro-tempo.png",
+        "meterLabel": "Warm-up sparkle",
+        "meterDirection": "fill"
+      },
+      "allowedCharacters": "asdfjkl ",
+      "mistakePenalty": 2,
+      "actions": [
+        {
+          "id": "pirouette",
+          "name": "Pirouette",
+          "verb": "spins",
+          "difficulty": "steady home-row turns",
+          "power": 9,
+          "prompts": ["asdf", "jklj", "fjfj", "dkdk", "slsl", "ajfj"]
+        },
+        {
+          "id": "arabesque",
+          "name": "Arabesque",
+          "verb": "balances",
+          "difficulty": "short balanced patterns",
+          "power": 13,
+          "prompts": ["dad", "sad", "fall", "lad", "asks", "lass"]
+        },
+        {
+          "id": "grand-jete",
+          "name": "Grand Jeté",
+          "verb": "leaps",
+          "difficulty": "small musical phrases",
+          "power": 18,
+          "prompts": ["dad asks", "sad lad", "all fall", "lass falls", "dad falls", "ask dad"]
+        }
+      ]
+    },
+    {
+      "id": "ballet-center-stage",
+      "themeId": "ballet",
+      "chapter": "Audition I",
+      "title": "Center Stage Combination",
+      "lesson": "Left and right hand coordination",
+      "briefing": "Spotlight Coach calls a short combination. Choose Lila's next dance move and keep both hands working together as the routine grows.",
+      "enemy": {
+        "name": "Spotlight Coach",
+        "hp": 86,
+        "intent": "Watching balance and coordination",
+        "imageUrl": "/art/stickers/ballet/spotlight-coach.png",
+        "meterLabel": "Coach delight",
+        "meterDirection": "fill"
+      },
+      "allowedCharacters": "asdfjkl ",
+      "mistakePenalty": 2,
+      "actions": [
+        {
+          "id": "pirouette",
+          "name": "Pirouette",
+          "verb": "spins",
+          "difficulty": "alternating turns",
+          "power": 10,
+          "prompts": ["asdf jklj", "ff jj", "ss ll", "aa jj", "fd jk", "ds kl"]
+        },
+        {
+          "id": "arabesque",
+          "name": "Arabesque",
+          "verb": "balances",
+          "difficulty": "two-hand patterns",
+          "power": 14,
+          "prompts": ["fad", "lass", "fall", "flask", "dads", "asks"]
+        },
+        {
+          "id": "grand-jete",
+          "name": "Grand Jeté",
+          "verb": "leaps",
+          "difficulty": "two-hand phrases",
+          "power": 20,
+          "prompts": ["sad lad", "dad asks", "fall all", "lass falls", "ask dad", "dad falls"]
+        }
+      ]
+    },
+    {
+      "id": "ballet-final-audition",
+      "themeId": "ballet",
+      "chapter": "Audition I",
+      "title": "Final Audition",
+      "lesson": "Short performance phrases",
+      "briefing": "The casting panel is ready for Lila's final combination. Stay poised, choose expressive moves, and finish the audition with confidence.",
+      "enemy": {
+        "name": "Casting Panel",
+        "hp": 104,
+        "intent": "Looking for poise and expression",
+        "imageUrl": "/art/stickers/ballet/casting-panel.png",
+        "meterLabel": "Panel delight",
+        "meterDirection": "fill"
+      },
+      "allowedCharacters": "asdfjkl ",
+      "mistakePenalty": 3,
+      "actions": [
+        {
+          "id": "pirouette",
+          "name": "Pirouette",
+          "verb": "spins",
+          "difficulty": "precise letter steps",
+          "power": 10,
+          "prompts": ["as la", "fa ja", "da ka", "sa la", "al sk", "fl jk"]
+        },
+        {
+          "id": "arabesque",
+          "name": "Arabesque",
+          "verb": "balances",
+          "difficulty": "graceful short words",
+          "power": 16,
+          "prompts": ["dad", "sad", "fall", "ask", "all", "lass"]
+        },
+        {
+          "id": "grand-jete",
+          "name": "Grand Jeté",
+          "verb": "leaps",
+          "difficulty": "final performance phrases",
+          "power": 23,
+          "prompts": ["dad asks", "ask dad", "all fall", "sad lad", "a sad fall", "dad falls"]
         }
       ]
     }

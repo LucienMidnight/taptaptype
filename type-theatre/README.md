@@ -1,6 +1,6 @@
 # Type Theatre
 
-Draft 1 of a keyboard-first educational typing game for kids. The current demo is a pure React/DOM prototype with one playable Mech Arena theme, three data-driven encounters, local save, and a theme-agnostic typing engine.
+A keyboard-first educational typing game for kids. The current pure React/DOM prototype includes an eight-level Mech Arena curriculum, a three-level Ballet Theater route, local save, and a theme-agnostic typing engine.
 
 ## Run Locally
 
@@ -23,11 +23,11 @@ npm.cmd run build
 
 Progress unlocks are separate from retries: completing an encounter advances the highest unlocked lesson, while Retry Act restarts only the selected encounter.
 
-## Draft 1 Scope
+## Prototype Scope
 
 - No Phaser.
 - No backend.
-- No timer pressure.
+- Gentle timer and confidence goals begin in later Mech levels.
 - No share-code saves yet.
 - No final art or audio yet.
 

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "styleAnchor": "Type Theatre TT-01 collectible sticker finish",
+  "productionMethod": "Built-in image generation with flat chroma-key backgrounds, local alpha extraction, aspect-preserving Lanczos resize, and optimized 512 px RGBA PNG export.",
+  "sharedPrompt": "Original kid-friendly ballet audition stickers with thick navy outlines, continuous white die-cut borders, simplified glossy cel shading, expressive friendly faces, lavender, pink, cream, gold, and navy colors, and no text, logos, franchise symbols, scenery, shadows, or watermarks.",
+  "assets": [
+    {
+      "file": "ballerina-lila.png",
+      "character": "Lila",
+      "direction": "Warm brown-skinned young ballerina in an age-appropriate pink and lavender costume, poised en pointe and facing right.",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "maestro-tempo.png",
+      "character": "Maestro Tempo",
+      "direction": "Cheerful silver-haired accompanist at a compact plum piano, facing left toward the dancer.",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "spotlight-coach.png",
+      "character": "Spotlight Coach",
+      "direction": "Encouraging stage director with a clipboard, gesturing left toward the dancer.",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "casting-panel.png",
+      "character": "Casting Panel",
+      "direction": "Three diverse friendly audition judges applauding behind a cream-and-gold desk and looking left.",
+      "width": 512,
+      "height": 512
+    }
+  ]
+}

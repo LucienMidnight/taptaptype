@@ -1,7 +1,7 @@
-import type { EncounterStats, SaveData } from './types'
+import type { EncounterStats, SaveData, ThemeId } from './types'
 
 const STORAGE_KEY = 'type-theatre-save-v1'
-const SAVE_SCHEMA_VERSION = 2
+const SAVE_SCHEMA_VERSION = 3
 
 interface SaveEnvelope {
   schemaVersion: typeof SAVE_SCHEMA_VERSION
@@ -9,12 +9,20 @@ interface SaveEnvelope {
   data: SaveData
 }
 
-interface LegacySaveData {
+interface LegacySaveDataV1 {
   schemaVersion: 1
   selectedTheme?: SaveData['selectedTheme']
   completedEncounters?: string[]
   bestStats?: Record<string, EncounterStats>
   updatedAt?: string
+}
+
+interface PreviousSaveDataV2 {
+  schemaVersion: 2
+  selectedTheme: ThemeId
+  highestCompletedEncounterIndex: number
+  bestStats: Record<string, EncounterStats>
+  updatedAt: string
 }
 
 interface UnknownSaveEnvelope {
@@ -27,7 +35,10 @@ export function createFreshSave(): SaveData {
   return {
     schemaVersion: SAVE_SCHEMA_VERSION,
     selectedTheme: 'mech',
-    highestCompletedEncounterIndex: -1,
+    progressByTheme: {
+      mech: -1,
+      ballet: -1,
+    },
     bestStats: {},
     updatedAt: new Date().toISOString(),
   }
@@ -51,7 +62,13 @@ export function loadSave(): SaveData {
       return envelope.data
     }
 
-    if (envelope.schemaVersion === 1 && isLegacySaveData(envelope.data)) {
+    if (envelope.schemaVersion === 2 && isPreviousSaveDataV2(envelope.data)) {
+      const migratedSave = migratePreviousSave(envelope.data)
+      persistSave(migratedSave)
+      return migratedSave
+    }
+
+    if (envelope.schemaVersion === 1 && isLegacySaveDataV1(envelope.data)) {
       const migratedSave = migrateLegacySave(envelope.data)
       persistSave(migratedSave)
       return migratedSave
@@ -80,6 +97,7 @@ export function persistSave(data: SaveData): void {
 
 export function completeEncounter(
   save: SaveData,
+  themeId: ThemeId,
   encounterId: string,
   encounterIndex: number,
   stats: EncounterStats,
@@ -92,10 +110,11 @@ export function completeEncounter(
 
   return {
     ...save,
-    highestCompletedEncounterIndex: Math.max(
-      save.highestCompletedEncounterIndex,
-      encounterIndex,
-    ),
+    progressByTheme: {
+      mech: save.progressByTheme?.mech ?? -1,
+      ballet: save.progressByTheme?.ballet ?? -1,
+      [themeId]: Math.max(save.progressByTheme?.[themeId] ?? -1, encounterIndex),
+    },
     bestStats: shouldReplaceBest
       ? {
           ...save.bestStats,
@@ -111,14 +130,27 @@ export function clearSave(): SaveData {
   return createFreshSave()
 }
 
-function migrateLegacySave(data: LegacySaveData): SaveData {
+function migratePreviousSave(data: PreviousSaveDataV2): SaveData {
+  return {
+    schemaVersion: SAVE_SCHEMA_VERSION,
+    selectedTheme: data.selectedTheme,
+    progressByTheme: {
+      mech: data.highestCompletedEncounterIndex,
+      ballet: -1,
+    },
+    bestStats: data.bestStats,
+    updatedAt: data.updatedAt,
+  }
+}
+
+function migrateLegacySave(data: LegacySaveDataV1): SaveData {
   return {
     schemaVersion: SAVE_SCHEMA_VERSION,
     selectedTheme: data.selectedTheme ?? 'mech',
-    highestCompletedEncounterIndex: Math.max(
-      -1,
-      (data.completedEncounters?.length ?? 0) - 1,
-    ),
+    progressByTheme: {
+      mech: Math.max(-1, (data.completedEncounters?.length ?? 0) - 1),
+      ballet: -1,
+    },
     bestStats: data.bestStats ?? {},
     updatedAt: new Date().toISOString(),
   }
@@ -133,6 +165,24 @@ function isSaveData(data: unknown): data is SaveData {
   return (
     candidate.schemaVersion === SAVE_SCHEMA_VERSION &&
     (candidate.selectedTheme === 'mech' || candidate.selectedTheme === 'ballet') &&
+    Boolean(candidate.progressByTheme) &&
+    typeof candidate.progressByTheme?.mech === 'number' &&
+    typeof candidate.progressByTheme?.ballet === 'number' &&
+    Boolean(candidate.bestStats) &&
+    typeof candidate.bestStats === 'object' &&
+    typeof candidate.updatedAt === 'string'
+  )
+}
+
+function isPreviousSaveDataV2(data: unknown): data is PreviousSaveDataV2 {
+  if (!data || typeof data !== 'object') {
+    return false
+  }
+
+  const candidate = data as PreviousSaveDataV2
+  return (
+    candidate.schemaVersion === 2 &&
+    (candidate.selectedTheme === 'mech' || candidate.selectedTheme === 'ballet') &&
     typeof candidate.highestCompletedEncounterIndex === 'number' &&
     Boolean(candidate.bestStats) &&
     typeof candidate.bestStats === 'object' &&
@@ -140,12 +190,12 @@ function isSaveData(data: unknown): data is SaveData {
   )
 }
 
-function isLegacySaveData(data: unknown): data is LegacySaveData {
+function isLegacySaveDataV1(data: unknown): data is LegacySaveDataV1 {
   if (!data || typeof data !== 'object') {
     return false
   }
 
-  const candidate = data as LegacySaveData
+  const candidate = data as LegacySaveDataV1
   return candidate.schemaVersion === 1 && Array.isArray(candidate.completedEncounters)
 }
 

@@ -1,7 +1,7 @@
 # Type Theatre PRD
 
 **Date:** June 17, 2026  
-**Status:** Draft 1 implementation target  
+**Status:** Expanded curriculum implementation target
 **Audience:** Kids ages 6 and 7 who have started home-row typing  
 **Platform:** Web, keyboard-first, hosted on Cloudflare Pages later
 
@@ -24,7 +24,7 @@ Type Theatre is an educational typing game with selectable theatrical themes. Th
 - No backend, accounts, leaderboards, or cloud sync.
 - No URL save codes yet.
 - No music, sound effects, or generated art yet.
-- No punctuation, capitalization, long-word curriculum, or timed speed drills yet.
+- No advanced grammar, open-ended composition, or high-pressure speed competition.
 
 ## Technical Direction
 
@@ -46,7 +46,7 @@ Type Theatre is an educational typing game with selectable theatrical themes. Th
 7. Damage/reward is based on action power, accuracy, and focus.
 8. Encounter completes when the opponent meter reaches zero.
 
-## Draft 1 Content
+## Curriculum Plan
 
 Playable theme: Mech Arena.
 
@@ -55,6 +55,13 @@ Encounters:
 1. Garage Wake-Up: home-row key combinations.
 2. Split-Hand Drill: left/right hand separation and simple patterns.
 3. First Field Test: short early-reader words from learned keys.
+4. Full Keyboard Patrol: unlock the lowercase alphabet and practice familiar elementary words and phrases without a timer.
+5. Accuracy Checkpoint: introduce an 85% accuracy goal and a gentle 90-second encounter timer.
+6. Speed Circuit: require fluent lowercase typing at 88% accuracy with a 65-second timer and stronger focus penalties.
+7. Sentence Workshop: introduce Shift, sentence case, apostrophes, commas, periods, question marks, and exclamation points at 90% accuracy.
+8. Final Systems Check: type complete elementary-vocabulary sentences containing numbers and useful symbols such as `#`, `@`, `%`, `+`, `-`, `=`, and `:` at 92% accuracy.
+
+The curriculum should use larger prompt pools and rotate the starting prompt between retries so practice does not repeatedly begin with the same words.
 
 Actions:
 
@@ -68,7 +75,10 @@ Actions:
 - Wrong keys must be corrected by trying the expected key.
 - Mistakes reduce focus and final effectiveness, but never lock the player into failure.
 - Focus has a floor so a struggling kid can still finish.
-- Timers, stricter penalties, and speed scoring are post-MVP.
+- Levels 1–4 remain untimed and recoverable.
+- Levels 5–8 use encounter timers, explicit accuracy goals, and progressively stronger mistake penalties.
+- Higher levels may pause the run when focus falls below the encounter's confidence threshold, but retrying must always be immediate and must not reduce progression unlocks.
+- Timed failure should explain whether time, accuracy, or focus caused the retry.
 
 ## Save Requirements
 
@@ -93,7 +103,7 @@ Retries are separate from progress unlocks. A player can replay any unlocked or 
 4. Add speech support for letters and words.
 5. Add music and sound effects.
 6. Add PWA install/offline support.
-7. Add punctuation, capitalization, and gentle timed modes.
+7. Add adaptive difficulty and optional advanced punctuation modes.
 8. Add richer sprites, animation, and theme-specific reward screens.
 
 ## Asset Backlog

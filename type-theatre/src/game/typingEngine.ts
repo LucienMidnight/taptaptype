@@ -18,8 +18,9 @@ export function createTypingMetrics(): TypingMetrics {
     acceptedKeys: 0,
     mistakes: 0,
     completedPrompts: 0,
-    startedAt: null,
-    elapsedMs: 0,
+    promptStartedAt: null,
+    completedTypingMs: 0,
+    activeElapsedMs: 0,
     accuracy: 100,
     wpm: 0,
   }
@@ -50,7 +51,7 @@ export function processTypingKey(
     return {
       event: { type: 'backspace' },
       input: input.slice(0, -1),
-      metrics: recalculateMetrics(metrics, now),
+      metrics: recalculateMetrics(metrics, now, false),
     }
   }
 
@@ -58,12 +59,12 @@ export function processTypingKey(
     return {
       event: { type: 'ignored' },
       input,
-      metrics: recalculateMetrics(metrics, now),
+      metrics: recalculateMetrics(metrics, now, false),
     }
   }
 
   const expected = target[input.length]
-  const startedAt = metrics.startedAt ?? now
+  const promptStartedAt = metrics.promptStartedAt ?? now
 
   if (key !== expected) {
     return {
@@ -73,9 +74,10 @@ export function processTypingKey(
         {
           ...metrics,
           mistakes: metrics.mistakes + 1,
-          startedAt,
+          promptStartedAt,
         },
         now,
+        false,
       ),
     }
   }
@@ -95,27 +97,38 @@ export function processTypingKey(
         completedPrompts: completed
           ? metrics.completedPrompts + 1
           : metrics.completedPrompts,
-        startedAt,
+        promptStartedAt,
       },
       now,
+      completed,
     ),
   }
 }
 
-function recalculateMetrics(metrics: TypingMetrics, now: number): TypingMetrics {
-  if (metrics.startedAt === null) {
-    return metrics
-  }
-
-  const elapsedMs = Math.max(now - metrics.startedAt, 1)
+function recalculateMetrics(
+  metrics: TypingMetrics,
+  now: number,
+  completedPrompt: boolean,
+): TypingMetrics {
+  const currentPromptMs =
+    metrics.promptStartedAt === null ? 0 : Math.max(now - metrics.promptStartedAt, 1)
+  const completedTypingMs = completedPrompt
+    ? metrics.completedTypingMs + currentPromptMs
+    : metrics.completedTypingMs
+  const activeElapsedMs = completedPrompt
+    ? completedTypingMs
+    : metrics.completedTypingMs + currentPromptMs
   const attempts = metrics.acceptedKeys + metrics.mistakes
   const accuracy = attempts === 0 ? 100 : (metrics.acceptedKeys / attempts) * 100
-  const minutes = elapsedMs / 60000
-  const wpm = minutes <= 0 ? 0 : metrics.acceptedKeys / 5 / minutes
+  const minutes = activeElapsedMs / 60000
+  const hasUsefulSample = metrics.acceptedKeys >= 5 && activeElapsedMs >= 2000
+  const wpm = hasUsefulSample && minutes > 0 ? metrics.acceptedKeys / 5 / minutes : 0
 
   return {
     ...metrics,
-    elapsedMs,
+    promptStartedAt: completedPrompt ? null : metrics.promptStartedAt,
+    completedTypingMs,
+    activeElapsedMs,
     accuracy,
     wpm,
   }

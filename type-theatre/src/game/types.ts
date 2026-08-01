@@ -7,12 +7,21 @@ export interface ThemeDefinition {
   name: string
   status: ThemeStatus
   tagline: string
+  playerName: string
+  playerImageUrl: string
+  routeTitle: string
+  completionTitle: string
+  scoreLabel: string
+  focusLabel: string
 }
 
 export interface EnemyDefinition {
   name: string
   hp: number
   intent: string
+  imageUrl: string
+  meterLabel: string
+  meterDirection: 'deplete' | 'fill'
 }
 
 export interface ActionDefinition {
@@ -32,7 +41,11 @@ export interface EncounterDefinition {
   lesson: string
   briefing: string
   enemy: EnemyDefinition
+  allowedCharacters: string
   mistakePenalty: number
+  timeLimitSeconds?: number
+  minimumAccuracy?: number
+  failureFocusThreshold?: number
   actions: ActionDefinition[]
 }
 
@@ -47,8 +60,9 @@ export interface TypingMetrics {
   acceptedKeys: number
   mistakes: number
   completedPrompts: number
-  startedAt: number | null
-  elapsedMs: number
+  promptStartedAt: number | null
+  completedTypingMs: number
+  activeElapsedMs: number
   accuracy: number
   wpm: number
 }
@@ -70,9 +84,9 @@ export interface EncounterStats {
 }
 
 export interface SaveData {
-  schemaVersion: 2
+  schemaVersion: 3
   selectedTheme: ThemeId
-  highestCompletedEncounterIndex: number
+  progressByTheme: Record<ThemeId, number>
   bestStats: Record<string, EncounterStats>
   updatedAt: string
 }

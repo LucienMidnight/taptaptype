@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "styleAnchor": "TT-01 chunky guardian direction D",
+  "productionMethod": "Built-in image generation with flat chroma-key backgrounds, local alpha extraction, and Lanczos resize to optimized 512 px RGBA PNGs.",
+  "sharedPrompt": "Original kid-friendly battle stickers with thick navy outlines, a clean white die-cut border, simplified cel shading, glossy toy-like metal, expressive cyan visors, and no text, logos, franchise symbols, frightening details, or viewer-directed weapons.",
+  "assets": [
+    {
+      "file": "tt-01.png",
+      "character": "TT-01",
+      "direction": "Friendly chunky guardian player mech in blue, gold, and cream, facing right.",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "rusty-rover.png",
+      "character": "Rusty Rover Unit",
+      "direction": "Dented rust-orange wheeled practice drone, friendly and slightly scrappy, facing left.",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "twin-gate-sentries.png",
+      "character": "Twin Gate Sentries",
+      "direction": "Two coordinated rust-red, cream, and gold gate-training robots in one sticker, facing left.",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "file": "practice-yard-titan.png",
+      "character": "Practice Yard Titan",
+      "direction": "Large rounded rust-red boss training mech, imposing but friendly, facing left.",
+      "width": 512,
+      "height": 512
+    }
+  ]
+}
